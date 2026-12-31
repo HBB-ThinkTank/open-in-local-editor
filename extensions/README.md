@@ -37,6 +37,10 @@ References: [Chromium manifest key](https://developer.chrome.com/docs/extensions
 
 The canonical shared source is in `shared/`. Both loadable browser directories contain identical copies so that no build tool, symlink or additional runtime is required. After editing shared files, synchronise both copies before committing. A packaging or synchronisation check should be added before release.
 
+## Artwork
+
+The full project logo is [oile-logo.svg](../assets/oile-logo.svg). The square browser artwork, including the OILE wordmark at every size, is maintained in [shared/icons/oile-browser.svg](shared/icons/oile-browser.svg). Each PNG is rendered directly from this SVG with a transparent background. Keep the two loadable browser directories in sync with `shared/icons/`. The manifests select the appropriate PNG sizes for the extension and toolbar.
+
 ## Functional checks
 
 1. Register the native host for the chosen browser using the native host CLI.

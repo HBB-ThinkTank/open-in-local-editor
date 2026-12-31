@@ -1,5 +1,7 @@
 # OILE — Open in Local Editor
 
+<img src="assets/oile-logo.svg" alt="OILE — Open in Local Editor" width="240">
+
 OILE (Open in Local Editor) is a lightweight browser extension for Chromium and Firefox that opens local web documents directly in a user-selected editor through a security-focused native helper.
 
 ## Project status

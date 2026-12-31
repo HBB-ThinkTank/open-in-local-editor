@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 16 800 800" role="img">
+  <title>OILE — Open in Local Editor</title>
+  <defs>
+    <!-- Remove the pencil's clearance from the document, even on transparent backgrounds. -->
+    <mask id="clearance" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="600">
+      <rect width="600" height="600" fill="white"/>
+      <g transform="translate(269 518) rotate(-45)" fill="black" stroke="black" stroke-width="28" stroke-linejoin="round">
+        <path d="M 8,-9 L 59,-41 H 237 V 41 H 59 L 8,9 Q -4,0 8,-9 Z"/>
+        <path d="M 249,-41 H 253 A 41,41 0 0 1 253,41 H 249 Z"/>
+      </g>
+    </mask>
+  </defs>
+  <g transform="translate(118 0) scale(.94)">
+    <!-- Document: constant stroke width, circular corners and a diagonal fold. -->
+  <g mask="url(#clearance)">
+    <path d="M 269,93 L 391,215 H 310 A 41,41 0 0 1 269,174 Z" fill="#8FD2F8"/>
+    <g fill="none" stroke="#142D48" stroke-width="36" stroke-linejoin="round">
+      <path d="M 270,98 H 91 A 46,46 0 0 0 45,144 V 477 A 46,46 0 0 0 91,523 H 352 A 46,46 0 0 0 398,477 V 226 Z"/>
+      <path d="M 270,98 V 182 A 44,44 0 0 0 314,226 H 398"/>
+    </g>
+    <g fill="none" stroke="#AAB6C7" stroke-width="30" stroke-linecap="round">
+      <path d="M 123,282 H 303"/>
+      <path d="M 123,342 H 303"/>
+      <path d="M 123,402 H 233"/>
+    </g>
+  </g>
+  <!-- Curved outward arrow: smooth cubic Bézier segments and rounded arrowhead. -->
+  <path fill="#086ED9" d="M 414,178 C 429,142 458,111 500,89 L 477,64 Q 464,49 481,49 H 564 A 12,12 0 0 1 576,61 V 149 Q 576,157 568,161 Q 561,164 555,158 L 529,131 C 485,149 447,187 438,222 C 437,204 428,190 414,178 Z"/>
+  <!-- Pencil: straight parallel edges, a circular end cap and transparent nib. -->
+  <g transform="translate(269 518) rotate(-45)" fill="#086ED9">
+    <path fill-rule="evenodd" d="M 8,-9 L 59,-41 H 237 V 41 H 59 L 8,9 Q -4,0 8,-9 Z M 29,0 L 68,-20 Q 73,-23 73,-16 V 16 Q 73,23 68,20 Z"/>
+    <path d="M 249,-41 H 253 A 41,41 0 0 1 253,41 H 249 Z"/>
+  </g>
+  </g>
+  <!-- Wordmark: custom geometric outlines. -->
+  <g fill="#142D48" transform="translate(41.5 570)">
+    <path fill-rule="evenodd" d="M 119,0 A 119,108 0 1 1 119,216 A 119,108 0 1 1 119,0 Z M 119,49 A 61,59 0 1 0 119,167 A 61,59 0 1 0 119,49 Z"/>
+    <rect x="270" y="3" width="55" height="210" rx="10"/>
+    <path d="M 375,3 H 410 Q 420,3 420,13 V 164 H 513 Q 523,164 523,174 V 203 Q 523,213 513,213 H 375 Q 365,213 365,203 V 13 Q 365,3 375,3 Z"/>
+    <path d="M 558,3 H 700 Q 710,3 710,13 V 39 Q 710,49 700,49 H 601 V 85 H 690 Q 700,85 700,95 V 119 Q 700,129 690,129 H 601 V 164 H 707 Q 717,164 717,174 V 203 Q 717,213 707,213 H 558 Q 548,213 548,203 V 13 Q 548,3 558,3 Z"/>
+  </g>
+</svg>
