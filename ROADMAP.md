@@ -1,4 +1,4 @@
-# Roadmap
+# OILE — Roadmap
 
 The project is intentionally small. Implement and test each stage before expanding the scope.
 
@@ -28,7 +28,7 @@ The project is intentionally small. Implement and test each stage before expandi
 ## Stage 4 — First release
 
 - Complete and verify platform-specific installation, update and removal instructions.
-- Publish extension packages, native host and checksums through GitHub Releases.
+- Publish extension packages, native host and checksums through GitHub Releases. Use `OILE vX.Y.Z` for public release titles and `vX.Y.Z` for version tags.
 - Test fresh installations, upgrades and removal, including non-ASCII paths and mapped network drives.
 - Review permissions, trust boundaries, dependencies and security regression tests.
 - Establish a vulnerability reporting channel and document supported browsers and operating systems.

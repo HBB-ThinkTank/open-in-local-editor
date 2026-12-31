@@ -1,4 +1,4 @@
-# Manual installation
+# OILE — Manual installation
 
 ## Status
 
@@ -6,7 +6,7 @@ These instructions describe the planned installation workflow. The repository co
 
 ## Distribution
 
-Obtain release packages from this project's [GitHub Releases](https://github.com/HBB-ThinkTank/open-in-local-editor/releases) when available. Verify published SHA-256 checksums before installation. No public browser-store listing is currently planned.
+Obtain OILE release packages from this project's [GitHub Releases](https://github.com/HBB-ThinkTank/open-in-local-editor/releases) when available. Verify published SHA-256 checksums before installation. No public browser-store listing is currently planned.
 
 ## Windows native helper
 

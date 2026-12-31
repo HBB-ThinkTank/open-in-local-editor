@@ -1,6 +1,6 @@
-# Native host prototype
+# OILE — Native host prototype
 
-Windows is the first target. The original host passed six unit tests and manual Windows tests for local files, Unicode, rejected requests and one mapped network drive. The refactored host subsequently passed ten unit tests and a mapped-drive editor launch. The registration additions require testing; it is not an installer or a supported release.
+Windows is the first target. The original host passed six unit tests and manual Windows tests for local files, Unicode, rejected requests and one mapped network drive. The refactored host subsequently passed ten unit tests and a mapped-drive editor launch. The registration additions passed thirteen unit tests, and Chrome registration and initial end-to-end browser checks succeeded. This remains a development prototype, not a supported release.
 
 ## Build and test
 
@@ -80,7 +80,7 @@ A successful launch means the OS accepted the process launch, not that the edito
 
 ## Current limitations
 
-- Chrome registration, repeated registration, removal and re-registration have been tested on Windows. Edge, Firefox, conflict cases and end-to-end browser communication still require testing. The configuration UI is pending.
+- Chrome registration, repeated registration, removal and re-registration have been tested on Windows. Initial end-to-end Chrome communication has been verified. Edge, Firefox and registration conflict cases still require testing. The configuration UI is pending.
 - Direct UNC URLs are rejected. Mapped drives that resolve to UNC paths are also rejected by this prototype; one mapped drive has been tested successfully, but other mappings need testing and a deliberate resolved-path policy.
 - Windows document arguments use ordinary drive paths after canonical validation and a second resolution check. Paths that cannot be represented safely are rejected; very long paths and individual editor compatibility require testing.
 - Filesystem checks cannot eliminate races with another process modifying paths at the same time.

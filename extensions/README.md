@@ -1,6 +1,8 @@
-# Browser extension foundations
+# OILE — Browser extensions
 
-Both manifests use Manifest V3 and version 0.1.0. They provide a context menu, toolbar popup and explicit connection test. Browser integration requires runtime testing.
+Both manifests use Manifest V3 and version 0.1.0. They provide a context menu, toolbar popup and explicit connection test. Initial Chrome integration checks on Windows have passed. Other browsers still require runtime testing.
+
+The public project name is OILE; the browser extension remains named Open in Local Editor. Its technical identifiers remain unchanged.
 
 ## Stable identities
 
