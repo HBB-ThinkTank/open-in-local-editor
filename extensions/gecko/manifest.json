@@ -12,5 +12,23 @@
         ]
       }
     }
+  },
+  "permissions": [
+    "nativeMessaging",
+    "contextMenus",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "file:///*"
+  ],
+  "action": {
+    "default_title": "Open in Local Editor",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "scripts": [
+      "core.js",
+      "background.js"
+    ]
   }
 }

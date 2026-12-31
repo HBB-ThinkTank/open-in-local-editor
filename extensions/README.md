@@ -1,6 +1,6 @@
 # Browser extension foundations
 
-Both manifests use Manifest V3 and version 0.1.0. They are identity-only development foundations: no scripts, toolbar actions, context menus, host permissions or Native Messaging permissions are enabled yet.
+Both manifests use Manifest V3 and version 0.1.0. They provide a context menu, toolbar popup and explicit connection test. Browser integration requires runtime testing.
 
 ## Stable identities
 
@@ -19,14 +19,32 @@ The Gecko ID is explicitly declared in `gecko/manifest.json`. Preserve it for fu
 - Edge: repeat using `edge://extensions` and the same directory.
 - Firefox: open `about:debugging#/runtime/this-firefox`, load `extensions/gecko/manifest.json` as a temporary add-on, and compare the Extension ID (not the internal UUID).
 
-No native host registration or file access is needed for these checks. Remove the temporary development extensions if no longer needed.
+No native host registration or file access is needed for identity checks. For functional testing, register the host for the selected browser and enable file URL access in Chromium. Reload the extension after updating its files.
 
 ## Native Messaging contract
 
 The intended host name is `com.hbb.open_in_local_editor`. Chromium registration must allow only `chrome-extension://mdgcgdopdeekbdinnbpjpchjhgebgjhl/`; Gecko registration must allow only `open-in-local-editor@hbb-thinktank`.
 
-Future shared extension logic will send only the version 1 requests defined in [the native host documentation](../native-host/README.md). Browser-specific entry points and packaging will be introduced when that logic is implemented. No browser-originated request can change the editor configuration.
+Shared extension logic sends only the version 1 requests defined in [the native host documentation](../native-host/README.md). Chromium uses a service worker; Gecko uses background scripts. No browser-originated request can change the editor configuration.
 
 A stable unpacked ID is not a cryptographic proof of publisher identity. Native host validation remains essential.
 
 References: [Chromium manifest key](https://developer.chrome.com/docs/extensions/reference/manifest/key), [Gecko browser-specific settings](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/browser_specific_settings).
+
+## Shared source and development packages
+
+The canonical shared source is in `shared/`. Both loadable browser directories contain identical copies so that no build tool, symlink or additional runtime is required. After editing shared files, synchronise both copies before committing. A packaging or synchronisation check should be added before release.
+
+## Functional checks
+
+1. Register the native host for the chosen browser using the native host CLI.
+2. Reload the extension and enable Allow access to file URLs in Chromium.
+3. Pin the extension and open its toolbar popup. Select Test connection; expect Native host connection successful.
+4. Open an existing local HTML file, select Open current document and verify the original file opens in the configured editor.
+5. Right-click a local document and choose Open in Local Editor. A badge and toolbar tooltip report the outcome.
+6. On an HTTPS page, verify that the context menu is absent and the popup refuses to open the page. The connection test remains available.
+7. Test a disallowed local file type and verify that the native host refuses it.
+
+The file-only host permission permits reading local tab URLs. No content scripts, remote host permissions, document-content access or external message handlers are used. The native host remains authoritative for file extension and path checks. The context menu opens the top-level document, even when invoked over a link or image. The popup requires an explicit button press; opening the popup alone does not start the native host.
+
+Firefox and Edge have not yet been runtime-tested. No signed Firefox package is available.

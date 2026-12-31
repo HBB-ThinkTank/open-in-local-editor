@@ -4,7 +4,7 @@ A lightweight browser extension for Chromium and Firefox that opens local web do
 
 ## Project status
 
-Development prototype. The Windows native host has passed ten unit tests and manual editor-launch tests. Chromium and Gecko identity-only manifests are available; browser integration and registration are pending. No installable release is available yet. The features below describe the intended behaviour.
+Development prototype. The Windows native host has passed thirteen unit tests, manual editor-launch tests and Chrome registration/removal checks. Chromium and Gecko development extensions now include browser actions and a connection test; end-to-end browser tests are pending. No installable release is available yet. The features below describe the intended behaviour.
 
 ## Purpose
 

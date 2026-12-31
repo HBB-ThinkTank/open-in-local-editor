@@ -1,0 +1,7 @@
+:root { color-scheme: light dark; font: 14px system-ui, sans-serif; }
+body { margin: 16px; width: 260px; }
+h1 { font-size: 16px; margin: 0 0 12px; }
+button { display: block; width: 100%; padding: 8px; margin: 8px 0; font: inherit; cursor: pointer; }
+button:disabled { cursor: wait; }
+#status { line-height: 1.4; overflow-wrap: anywhere; }
+#status:empty { display: none; }

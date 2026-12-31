@@ -3,5 +3,20 @@
   "name": "Open in Local Editor",
   "version": "0.1.0",
   "description": "Open local web documents in a user-selected editor.",
-  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsmtcSTOiVV3XbS6dqak2qgTys7XOom86RAkapVeE8uUvCFP1UGm2cCKvJct7MmC0R8VP1uBqdIOpBQYMvXT6k/lrd10JaOvDkSoTutby6lRJpbLd0EQVNJrDRbF6I7hAeY0nU9hyr89iJ3QmVqTd5GUAe0mdS8Qld+r2x21WZgShbPo1Bpx+gz86J8Q5cr3kz3PpxklMUN1y/vMYdJwjBpKhGAZCd7iBUkBFtzt6uW3DSPOL71dLOtg6XuM3/zCB+v4BfCl7DTovfL1LEYaAwhL/uFVK/h5tmLGNYxosaohMjnzzfox/hqfEpYJ5oz4kJQzKj/gQ6xtPuY2fV3TTaQIDAQAB"
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsmtcSTOiVV3XbS6dqak2qgTys7XOom86RAkapVeE8uUvCFP1UGm2cCKvJct7MmC0R8VP1uBqdIOpBQYMvXT6k/lrd10JaOvDkSoTutby6lRJpbLd0EQVNJrDRbF6I7hAeY0nU9hyr89iJ3QmVqTd5GUAe0mdS8Qld+r2x21WZgShbPo1Bpx+gz86J8Q5cr3kz3PpxklMUN1y/vMYdJwjBpKhGAZCd7iBUkBFtzt6uW3DSPOL71dLOtg6XuM3/zCB+v4BfCl7DTovfL1LEYaAwhL/uFVK/h5tmLGNYxosaohMjnzzfox/hqfEpYJ5oz4kJQzKj/gQ6xtPuY2fV3TTaQIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "contextMenus",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "file:///*"
+  ],
+  "action": {
+    "default_title": "Open in Local Editor",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  }
 }
