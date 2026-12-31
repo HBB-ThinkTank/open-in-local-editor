@@ -1,2 +1,53 @@
-# open-in-local-editor
+# Open in Local Editor
+
 A lightweight browser extension for Chromium and Firefox that opens local web documents directly in a user-selected editor through a security-focused native helper.
+
+## Project status
+
+Early design stage. No working extension, native helper or installable release is available yet. The features below describe the intended behaviour, not implemented functionality.
+
+## Purpose
+
+Bring the desktop “Open with…” workflow to locally displayed browser documents. Use the browser for rendering and navigation, and an existing editor for editing the original source file.
+
+## Planned features
+
+- Open the current local document through a browser context menu or toolbar action.
+- Choose an installed editor independently of the browser and operating system.
+- Open the original file, never a DOM export or temporary copy.
+- Support Unicode paths, spaces, percent-encoded characters and mapped network drives.
+- Configure permitted document extensions.
+- Share extension logic between Chromium and Gecko, with browser-specific manifests.
+- Distribute packages through GitHub Releases without requiring a public browser-store listing.
+
+### Proposed default file types
+
+| Category | Extensions |
+| --- | --- |
+| HTML | .html, .htm, .xhtml, .xht, .shtml |
+| XML | .xml, .xsl, .xslt, .xsd |
+| Stylesheets | .css |
+| JavaScript | .js, .mjs |
+| Structured data | .json, .jsonld, .csv, .tsv |
+| Vector graphics | .svg |
+| Plain text | .txt, .md |
+
+Matching is case-insensitive and uses complete suffixes, not broad wildcard expressions. Actual rendering support depends on the browser. Server-side formats such as PHP are not enabled by default.
+
+## Architecture
+
+A WebExtension sends a narrowly scoped request via Native Messaging to a Rust helper. The helper validates the URL and file, checks local configuration, and launches the chosen editor directly with the original file as an argument.
+
+Windows is the first implementation target. Linux and macOS are intended subsequent targets; compatibility is not yet established.
+
+Remote URLs, FTP/FTPS/SFTP, arbitrary commands and automatic file modification are outside the initial scope.
+
+## Documentation
+
+- [Installation](INSTALLATION.md) — proposed manual installation and distribution workflow.
+- [Security](SECURITY.md) — security requirements and vulnerability reporting.
+- [Roadmap](ROADMAP.md) — implementation stages and acceptance criteria.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).
