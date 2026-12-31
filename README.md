@@ -51,6 +51,7 @@ Remote URLs, FTP/FTPS/SFTP, arbitrary commands and automatic file modification a
 - [Installation](INSTALLATION.md) — proposed manual installation and distribution workflow.
 - [Security](SECURITY.md) — security requirements and vulnerability reporting.
 - [Roadmap](ROADMAP.md) — implementation stages and acceptance criteria.
+- GitHub social preview artwork: [SVG master](assets/oile-social-preview.svg) and [1280 × 640 PNG](assets/oile-social-preview.png).
 
 ## Licence
 
