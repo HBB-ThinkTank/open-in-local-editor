@@ -1,11 +1,14 @@
-//! Windows Native Messaging host for Open in Local Editor.
+//! Native Messaging host for Open in Local Editor.
 #![forbid(unsafe_code)]
 
 mod paths;
 mod protocol;
 
+#[cfg(any(windows, test))]
+mod config;
+mod platform;
 #[cfg(windows)]
-mod windows;
+mod launcher;
 
 use std::io;
 
@@ -23,7 +26,7 @@ fn handle(request: protocol::Request) -> protocol::Response {
     }
     #[cfg(windows)]
     {
-        windows::handle(request.operation)
+        launcher::handle(request.operation)
     }
     #[cfg(not(windows))]
     {

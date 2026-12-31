@@ -1,0 +1,17 @@
+//! Operating-system adapters for the native host.
+//!
+//! Windows is implemented first. Linux and macOS will provide the same
+//! interface before they are enabled for document opening.
+
+#[cfg(windows)]
+mod windows;
+
+#[cfg(windows)]
+pub use windows::{canonical_file_path, config_path, document_path, editor_is_allowed};
+
+// Shared configuration tests can run without enabling an unsupported host.
+#[cfg(all(not(windows), test))]
+pub fn config_path() -> Result<std::path::PathBuf, &'static str> {
+    // No platform configuration is available on unsupported targets.
+    Err("unsupported_platform")
+}

@@ -1,17 +1,28 @@
 # Native host prototype
 
-Windows is the first target. This is an untested development prototype, not an installer or a supported release.
+Windows is the first target. The original host passed six unit tests and manual Windows tests for local files, Unicode, rejected requests and one mapped network drive. This refactored prototype requires regression testing; it is not an installer or a supported release.
 
 ## Build and test
 
 From this directory, using an installed Rust toolchain:
 
 ```powershell
-cargo test
-cargo build
+cargo test --locked
+cargo build --locked
 ```
 
-The executable will be at `target\debug\open-in-local-editor-host.exe`. Retain the generated Cargo.lock for review and reproducible subsequent builds. No lockfile has been generated yet.
+The executable will be at `target\debug\open-in-local-editor-host.exe`. Cargo.lock is tracked to retain resolved dependency versions.
+
+## Module organisation
+
+- `main.rs` and `protocol.rs`: entry point and platform-independent framing.
+- `config.rs`: shared configuration schema, loading and extension checks.
+- `launcher.rs`: shared validation sequence and direct process launch.
+- `paths.rs`: common extension policy.
+- `paths/windows.rs`: Windows URL decoding and component validation, testable independently of Windows.
+- `platform/mod.rs` and `platform/windows.rs`: platform boundary, configuration location and canonical filesystem checks.
+
+Future Linux and macOS adapters will implement the same four operations: configuration location, URL-to-path conversion, canonical file validation and editor validation. Native Messaging registration and local administrative CLI commands will be separate from the browser request protocol. No new browser operations are introduced by this refactoring.
 
 ## Local configuration
 
@@ -54,11 +65,12 @@ A successful launch means the OS accepted the process launch, not that the edito
 ## Current limitations
 
 - Windows browser registration, extension implementation and the configuration UI are pending.
-- Direct UNC URLs are rejected. Mapped drives that resolve to UNC paths are also rejected by this prototype; mapped-drive compatibility needs Windows testing and a deliberate resolved-path policy.
+- Direct UNC URLs are rejected. Mapped drives that resolve to UNC paths are also rejected by this prototype; one mapped drive has been tested successfully, but other mappings need testing and a deliberate resolved-path policy.
 - Windows canonical paths may use the verbatim path prefix. Compatibility with individual editors requires testing.
 - Filesystem checks cannot eliminate races with another process modifying paths at the same time.
 - The host relies on the browser's native-host registration to restrict callers. It is not a boundary against arbitrary processes running under the same user account.
 - The editor may independently execute plug-ins or perform network activity.
-- Unit tests are included, but neither a Rust build nor Windows runtime testing has yet been performed.
+- The refactored version has not yet been built or runtime-tested.
+- Linux and macOS adapters and browser registration are not implemented. Unsupported platforms continue to reject requests.
 
 Reference: [Chromium Native Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging).
