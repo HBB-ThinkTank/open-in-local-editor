@@ -2,7 +2,7 @@
 
 ## Status
 
-These instructions describe the planned installation workflow. The repository currently contains design documentation only. There are no installable packages, registration utilities or supported release binaries yet. Package names, exact native-host configuration and supported browser versions will be documented after testing.
+These instructions describe the planned installation workflow. The repository contains a Windows native host prototype and identity-only browser manifests. See [development identity checks](extensions/README.md) for the currently available browser tests. There are no installable packages, registration utilities or supported release binaries yet. Package names, exact native-host configuration and supported browser versions will be documented after testing.
 
 ## Distribution
 
@@ -30,11 +30,11 @@ The registration utility, configuration format and exact registry locations will
 3. Enable Developer mode.
 4. Choose Load unpacked and select the directory containing manifest.json.
 5. Open the extension's details and enable Allow access to file URLs if required.
-6. Note the displayed extension ID for native host registration.
+6. Verify the displayed extension ID against the [documented stable identity](extensions/README.md).
 7. Register the native helper for that browser and ID, then test the connection.
 8. Open a supported local document and choose Open in Local Editor from the context menu or toolbar.
 
-Keep the extension directory in place. Unpacked extension identity must remain consistent with the native host allow-list; check the ID after moving or reinstalling the extension. Other Chromium browsers may use different settings pages and registration locations.
+Keep the extension directory in place. The manifest public key fixes the unpacked extension ID independently of its directory. Verify the ID after moving or reinstalling the extension. Other Chromium browsers may use different settings pages and registration locations.
 
 Browser or organisational policies may restrict developer-mode installation.
 

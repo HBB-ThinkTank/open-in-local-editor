@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Open in Local Editor",
+  "version": "0.1.0",
+  "description": "Open local web documents in a user-selected editor.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "open-in-local-editor@hbb-thinktank",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
+}

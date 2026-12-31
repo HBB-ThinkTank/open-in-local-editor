@@ -4,7 +4,7 @@ A lightweight browser extension for Chromium and Firefox that opens local web do
 
 ## Project status
 
-Early design stage. No working extension, native helper or installable release is available yet. The features below describe the intended behaviour, not implemented functionality.
+Development prototype. The Windows native host has passed ten unit tests and manual editor-launch tests. Chromium and Gecko identity-only manifests are available; browser integration and registration are pending. No installable release is available yet. The features below describe the intended behaviour.
 
 ## Purpose
 
@@ -43,6 +43,8 @@ Windows is the first implementation target. Linux and macOS are intended subsequ
 Remote URLs, FTP/FTPS/SFTP, arbitrary commands and automatic file modification are outside the initial scope.
 
 ## Documentation
+
+- [Browser extension foundations](extensions/README.md) — stable identities and development checks.
 
 - [Installation](INSTALLATION.md) — proposed manual installation and distribution workflow.
 - [Security](SECURITY.md) — security requirements and vulnerability reporting.

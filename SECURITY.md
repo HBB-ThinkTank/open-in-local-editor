@@ -14,7 +14,7 @@ The native host runs with the signed-in user's existing operating-system privile
 
 - Only an explicit user action in the extension may initiate opening a document.
 - Do not inject scripts into pages or expose a page-to-native messaging bridge.
-- Register only the intended extension identifiers with the native host.
+- Register only the intended extension identifiers with the native host. A stable unpacked Chromium ID is not a publisher authentication mechanism; never rely on it instead of native host validation.
 - Accept a small, versioned message schema, with bounded message sizes and strict validation. Reject unknown operations and unexpected fields.
 - Accept only file URLs in the initial release. Reject remote schemes, credentials, malformed encoding, embedded NULs, ambiguous paths, device namespaces and alternate data streams.
 - Decode URL paths exactly once, distinguish URL fragments from encoded filename characters, and validate the resulting absolute path.
