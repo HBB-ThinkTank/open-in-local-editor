@@ -131,7 +131,7 @@ fn open_document(url: &str) -> Result<(), &'static str> {
 pub fn handle(operation: Operation) -> Response {
     // A ping only checks transport availability and does not launch a process.
     match operation {
-        Operation::Ping => Response::success("pong"),
+        Operation::Ping {} => Response::success("pong"),
         Operation::Open { url } => match open_document(&url) {
             Ok(()) => Response::success("launched"),
             Err(code) => Response::error(code),

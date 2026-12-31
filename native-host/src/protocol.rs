@@ -15,7 +15,8 @@ pub struct Request {
 #[derive(Debug, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Operation {
-    Ping,
+    // An empty struct variant rejects unexpected fields, unlike a unit variant.
+    Ping {},
     Open { url: String },
 }
 
@@ -103,6 +104,8 @@ mod tests {
         for body in [
             r#"{"version":1,"operation":{"type":"ping"},"editor":"cmd.exe"}"#,
             r#"{"version":1,"operation":{"type":"ping","args":[]}}"#,
+            r#"{"version":1,"operation":{"type":"ping","url":"file:///C:/a.html"}}"#,
+            r#"{"version":1,"operation":{"type":"ping","type":"open"}}"#,
             r#"{"version":1,"operation":{"type":"execute"}}"#,
             r#"{"version":1,"operation":{"type":"open","url":"file:///C:/a.html","args":[]}}"#,
         ] {
