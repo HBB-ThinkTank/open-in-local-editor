@@ -7,7 +7,7 @@
 mod windows;
 
 #[cfg(windows)]
-pub use windows::{canonical_file_path, config_path, document_path, editor_is_allowed};
+pub use windows::{canonical_file_path, config_path, document_path, editor_document_path, editor_is_allowed};
 
 // Shared configuration tests can run without enabling an unsupported host.
 #[cfg(all(not(windows), test))]

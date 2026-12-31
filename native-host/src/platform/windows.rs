@@ -60,3 +60,68 @@ pub fn editor_is_allowed(path: &Path) -> bool {
         | "schtasks" | "reg" | "certutil")
 }
 
+fn ordinary_drive_path(path: &Path) -> Result<PathBuf, &'static str> {
+    // Convert only a validated drive prefix, never a UNC or device namespace.
+    let mut components = path.components();
+    let drive = match components.next() {
+        Some(Component::Prefix(p)) => match p.kind() {
+            Prefix::Disk(drive) | Prefix::VerbatimDisk(drive) => drive,
+            _ => return Err("unsupported_resolved_path"),
+        },
+        _ => return Err("invalid_path"),
+    };
+    if !matches!(components.next(), Some(Component::RootDir)) {
+        return Err("invalid_path");
+    }
+
+    // Rebuild using ordinary Windows syntax without changing the resolved components.
+    let mut result = PathBuf::from(format!("{}:\\", drive as char));
+    for component in components {
+        match component {
+            Component::Normal(name) if name.to_str().is_some_and(paths::valid_component) => {
+                result.push(name);
+            }
+            _ => return Err("invalid_path"),
+        }
+    }
+    Ok(result)
+}
+
+pub fn editor_document_path(canonical: &Path) -> Result<PathBuf, &'static str> {
+    // Ensure the ordinary path still resolves to the same validated target.
+    // Do not fall back to verbatim syntax, which can confuse editor plug-ins.
+    let ordinary = ordinary_drive_path(canonical)?;
+    if canonical_file_path(&ordinary)? != canonical {
+        return Err("unsupported_resolved_path");
+    }
+    Ok(ordinary)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn converts_verbatim_drive_paths_for_editors() {
+        // Preserve Unicode, spaces, punctuation and the mapped drive letter.
+        let ordinary = Path::new(r"K:\# Documents\日本語 äöü 100%.HTML");
+        let verbatim = Path::new(r"\\?\K:\# Documents\日本語 äöü 100%.HTML");
+        assert_eq!(ordinary_drive_path(verbatim).unwrap(), ordinary);
+        assert_eq!(ordinary_drive_path(ordinary).unwrap(), ordinary);
+    }
+
+    #[test]
+    fn rejects_unsafe_editor_path_conversions() {
+        // Never translate remote, device or ambiguous components into ordinary paths.
+        for path in [
+            r"\\?\UNC\server\share\a.html",
+            r"\\server\share\a.html",
+            r"\\.\C:\a.html",
+            r"\\?\C:\folder.\a.html",
+            r"\\?\C:\a.html ",
+            r"C:relative.html",
+        ] {
+            assert!(ordinary_drive_path(Path::new(path)).is_err(), "{path}");
+        }
+    }
+}

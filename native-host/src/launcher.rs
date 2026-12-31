@@ -15,6 +15,9 @@ fn open_document(url: &str) -> Result<(), &'static str> {
         return Err("extension_not_allowed");
     }
 
+    // Translate the validated document into the platform's editor-facing syntax.
+    let document_argument = platform::editor_document_path(&document)?;
+
     // The local user chooses the executable; no message may override it.
     if !platform::editor_is_allowed(&config.editor) {
         return Err("editor_invalid");
@@ -28,7 +31,7 @@ fn open_document(url: &str) -> Result<(), &'static str> {
     // Use the editor's directory rather than the untrusted document directory.
     let working_dir = editor.parent().ok_or("editor_invalid")?;
     Command::new(&editor)
-        .arg(&document)
+        .arg(&document_argument)
         .current_dir(working_dir)
         .stdin(Stdio::null())
         .stdout(Stdio::null())

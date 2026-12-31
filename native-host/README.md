@@ -22,7 +22,7 @@ The executable will be at `target\debug\open-in-local-editor-host.exe`. Cargo.lo
 - `paths/windows.rs`: Windows URL decoding and component validation, testable independently of Windows.
 - `platform/mod.rs` and `platform/windows.rs`: platform boundary, configuration location and canonical filesystem checks.
 
-Future Linux and macOS adapters will implement the same four operations: configuration location, URL-to-path conversion, canonical file validation and editor validation. Native Messaging registration and local administrative CLI commands will be separate from the browser request protocol. No new browser operations are introduced by this refactoring.
+Future Linux and macOS adapters will implement the same five operations: configuration location, URL-to-path conversion, canonical file validation, editor-facing path conversion and editor validation. Native Messaging registration and local administrative CLI commands will be separate from the browser request protocol. No new browser operations are introduced by this refactoring.
 
 ## Local configuration
 
@@ -66,7 +66,7 @@ A successful launch means the OS accepted the process launch, not that the edito
 
 - Windows browser registration, extension implementation and the configuration UI are pending.
 - Direct UNC URLs are rejected. Mapped drives that resolve to UNC paths are also rejected by this prototype; one mapped drive has been tested successfully, but other mappings need testing and a deliberate resolved-path policy.
-- Windows canonical paths may use the verbatim path prefix. Compatibility with individual editors requires testing.
+- Windows document arguments use ordinary drive paths after canonical validation and a second resolution check. Paths that cannot be represented safely are rejected; very long paths and individual editor compatibility require testing.
 - Filesystem checks cannot eliminate races with another process modifying paths at the same time.
 - The host relies on the browser's native-host registration to restrict callers. It is not a boundary against arbitrary processes running under the same user account.
 - The editor may independently execute plug-ins or perform network activity.
