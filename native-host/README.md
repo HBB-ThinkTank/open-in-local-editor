@@ -1,6 +1,6 @@
 # Native host prototype
 
-Windows is the first target. The original host passed six unit tests and manual Windows tests for local files, Unicode, rejected requests and one mapped network drive. This refactored prototype requires regression testing; it is not an installer or a supported release.
+Windows is the first target. The original host passed six unit tests and manual Windows tests for local files, Unicode, rejected requests and one mapped network drive. The refactored host subsequently passed ten unit tests and a mapped-drive editor launch. The registration additions require testing; it is not an installer or a supported release.
 
 ## Build and test
 
@@ -23,6 +23,22 @@ The executable will be at `target\debug\open-in-local-editor-host.exe`. Cargo.lo
 - `platform/mod.rs` and `platform/windows.rs`: platform boundary, configuration location and canonical filesystem checks.
 
 Future Linux and macOS adapters will implement the same five operations: configuration location, URL-to-path conversion, canonical file validation, editor-facing path conversion and editor validation. Native Messaging registration and local administrative CLI commands will be separate from the browser request protocol. No new browser operations are introduced by this refactoring.
+
+## Development registration (Windows)
+
+The new Windows-only dependency is winreg 0.56.0. On the first build after adding it, run `cargo test` (without `--locked`) to resolve and review the updated Cargo.lock; then resume locked builds.
+
+From this directory after building, use:
+
+```powershell
+.\target\debug\open-in-local-editor-host.exe --install chrome
+.\target\debug\open-in-local-editor-host.exe --status chrome
+.\target\debug\open-in-local-editor-host.exe --uninstall chrome
+```
+
+Replace chrome with edge or firefox to manage that browser separately. The executable is registered in place; no files are copied. For development, keep the executable at its build location until unregistered. Uninstall before moving or replacing the installation directory. Registration creates a browser-specific manifest under the existing per-user configuration directory, in NativeMessagingHosts/<browser>/, and one corresponding HKCU host key. It refuses conflicting manifests and registry values. Removal retains the executable, configuration and parent directories. The operations are not transactional; after an interrupted or failed write, inspect the files and registry before retrying. Status checks the current user's expected entries only; it does not prove browser connectivity or detect policy restrictions or machine-wide fallback registrations.
+
+The browser manifests still have no Native Messaging permission or functional actions. Registration alone does not establish a working browser connection. The `--configure` command is not implemented yet.
 
 ## Local configuration
 
@@ -64,13 +80,12 @@ A successful launch means the OS accepted the process launch, not that the edito
 
 ## Current limitations
 
-- Windows browser registration, extension implementation and the configuration UI are pending.
+- Windows registration commands are implemented but not yet tested. Extension implementation and the configuration UI are pending.
 - Direct UNC URLs are rejected. Mapped drives that resolve to UNC paths are also rejected by this prototype; one mapped drive has been tested successfully, but other mappings need testing and a deliberate resolved-path policy.
 - Windows document arguments use ordinary drive paths after canonical validation and a second resolution check. Paths that cannot be represented safely are rejected; very long paths and individual editor compatibility require testing.
 - Filesystem checks cannot eliminate races with another process modifying paths at the same time.
 - The host relies on the browser's native-host registration to restrict callers. It is not a boundary against arbitrary processes running under the same user account.
 - The editor may independently execute plug-ins or perform network activity.
-- The refactored version has not yet been built or runtime-tested.
-- Linux and macOS adapters and browser registration are not implemented. Unsupported platforms continue to reject requests.
+- Linux and macOS adapters and their browser registration are not implemented. Unsupported platforms continue to reject requests.
 
 Reference: [Chromium Native Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging).

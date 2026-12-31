@@ -15,3 +15,6 @@ pub fn config_path() -> Result<std::path::PathBuf, &'static str> {
     // No platform configuration is available on unsupported targets.
     Err("unsupported_platform")
 }
+
+#[cfg(windows)]
+pub mod registration;

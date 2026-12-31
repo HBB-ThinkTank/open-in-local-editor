@@ -125,3 +125,10 @@ mod tests {
         }
     }
 }
+
+pub fn registration_executable_path(path: &Path) -> Result<PathBuf, &'static str> {
+    // Convert the running executable to ordinary drive syntax and verify its target.
+    let ordinary = ordinary_drive_path(path)?;
+    let canonical = canonical_file_path(&ordinary)?;
+    editor_document_path(&canonical)
+}

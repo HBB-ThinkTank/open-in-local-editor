@@ -3,6 +3,8 @@
 
 mod paths;
 mod protocol;
+mod registration;
+mod cli;
 
 #[cfg(any(windows, test))]
 mod config;
@@ -13,6 +15,12 @@ mod launcher;
 use std::io;
 
 fn main() -> io::Result<()> {
+    // Administrative commands are selected only by explicit local CLI arguments.
+    let args: Vec<_> = std::env::args_os().skip(1).collect();
+    if let Some(result) = cli::run(&args) {
+        return result;
+    }
+
     // Reserve standard output exclusively for framed protocol responses.
     let mut input = io::stdin().lock();
     let mut output = io::stdout().lock();

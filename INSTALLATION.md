@@ -19,7 +19,7 @@ The intended installation is per user, without administrator privileges:
 3. Register the native host for the intended browser and exact installed extension ID. Chromium uses allowed origins; Firefox uses allowed extension IDs. Windows registration locations differ by browser.
 4. Use the extension's connection test when available.
 
-The registration utility, configuration format and exact registry locations will be documented once implemented. Moving the executable or extension may require updating its registration. Do not register unknown extension IDs or use unrestricted command launchers.
+The development registration utility is described in the [native host documentation](native-host/README.md#development-registration-windows). Windows registration has not yet been tested; no release installer is available. Moving the executable or extension may require updating its registration. Do not register unknown extension IDs or use unrestricted command launchers.
 
 ## Chromium browsers
 
