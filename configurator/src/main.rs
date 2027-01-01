@@ -221,8 +221,13 @@ impl eframe::App for Configurator {
 
 fn main() -> eframe::Result {
     // Start only this local window; no browser message handler or administrative action is exposed.
+    // Embed the shared OILE artwork for the native window and taskbar.
+    let icon = eframe::icon_data::from_png_bytes(include_bytes!(
+        "../../extensions/shared/icons/icon-128.png"
+    )).expect("Invalid embedded OILE window icon");
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
+            .with_icon(icon)
             .with_inner_size([570.0, 490.0])
             .with_min_inner_size([520.0, 450.0]),
         ..Default::default()
