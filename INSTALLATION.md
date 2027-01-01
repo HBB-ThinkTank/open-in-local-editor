@@ -14,12 +14,12 @@ Both browser families require a separately installed Native Messaging host.
 
 The intended installation is per user, without administrator privileges:
 
-1. Extract the native helper into a permanent local directory.
+1. Extract the native helper and configurator into the same permanent local directory.
 2. Select an installed editor in the [standalone configuration utility](configurator/README.md) and save the desired file suffixes.
 3. Register the native host for the intended browser and exact installed extension ID. Chromium uses allowed origins; Firefox uses allowed extension IDs. Windows registration locations differ by browser.
-4. Use the extension's connection test when available.
+4. Use the extension's connection test and the Settings… action in its toolbar popup.
 
-The standalone configurator currently requires a development build. The development registration utility is described in the [native host documentation](native-host/README.md#development-registration-windows). Chrome registration and removal have been tested on Windows; no release installer is available. Moving the executable or extension may require updating its registration. Do not register unknown extension IDs or use unrestricted command launchers.
+The standalone configurator currently requires a development build; see its [browser launch instructions](configurator/README.md#open-settings-from-the-browser-windows-development). The development registration utility is described in the [native host documentation](native-host/README.md#development-registration-windows). Chrome registration and removal have been tested on Windows; no release installer is available. Moving the executable or extension may require updating its registration. Do not register unknown extension IDs or use unrestricted command launchers.
 
 ## Chromium browsers
 

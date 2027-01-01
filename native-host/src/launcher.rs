@@ -35,10 +35,29 @@ fn open_document(url: &str) -> Result<(), &'static str> {
     Ok(())
 }
 
+fn open_configurator() -> Result<(), &'static str> {
+    // Launch only the trusted installation sibling, with no supplied arguments or shell.
+    // Isolate protocol streams so the window cannot hold the browser connection open.
+    let executable = platform::configurator_path()?;
+    let working_dir = executable.parent().ok_or("configurator_unavailable")?;
+    Command::new(&executable)
+        .current_dir(working_dir)
+        .stdin(Stdio::null())
+        .stdout(Stdio::null())
+        .stderr(Stdio::null())
+        .spawn()
+        .map_err(|_| "configurator_launch_failed")?;
+    Ok(())
+}
+
 pub fn handle(operation: Operation) -> Response {
     // A ping only checks transport availability and does not launch a process.
     match operation {
         Operation::Ping {} => Response::success("pong"),
+        Operation::Configure {} => match open_configurator() {
+            Ok(()) => Response::success("configurator_launched"),
+            Err(code) => Response::error(code),
+        },
         Operation::Open { url } => match open_document(&url) {
             Ok(()) => Response::success("launched"),
             Err(code) => Response::error(code),

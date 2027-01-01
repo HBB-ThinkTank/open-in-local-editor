@@ -16,6 +16,18 @@ The first build resolves the GUI dependencies and generates this package's Cargo
 
 The GUI uses eframe (egui) and rfd for native file selection. The portable UI is deliberately separate from platform policy: Windows is the first supported configuration target. Linux and macOS configuration locations and editor checks will be implemented alongside their native-host adapters; saving is currently disabled on unsupported platforms.
 
+## Open settings from the browser (Windows development)
+
+Build both executables, then copy the configurator into the registered native host's directory. From the repository root, for a debug host registered in place:
+
+```powershell
+cargo build --locked --manifest-path native-host/Cargo.toml
+cargo build --locked --manifest-path configurator/Cargo.toml
+Copy-Item .\configurator\target\debug\open-in-local-editor-configurator.exe .\native-host\target\debug\
+```
+
+Reload the browser extension and choose **Settings…** in its toolbar popup. This works independently of the current page. If the registered host is elsewhere (for example a release build), copy the matching configurator next to that executable instead. Repeat the copy after rebuilding the configurator. The native host never searches for the configurator in other locations.
+
 ## Using the configurator
 
 1. Open the application. It reads the existing per-user `config.json`, or shows the default suffixes if the file is absent.
@@ -39,4 +51,4 @@ The configuration utility never launches the selected editor, registers the host
 - Verify that opening a permitted local document in Chrome uses the new configuration and that a removed suffix is rejected.
 - Restore the previous settings or defaults as needed.
 
-The Windows graphical build and manual integration checks are pending. This is a development prototype, not an installer or a release package.
+The Windows graphical build and manual editor selection and saving have succeeded. Browser-initiated launch and the remaining integration checks are pending. This is a development prototype, not an installer or a release package.

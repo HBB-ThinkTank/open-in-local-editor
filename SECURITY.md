@@ -20,6 +20,7 @@ The native host runs with the signed-in user's existing operating-system privile
 - Decode URL paths exactly once, distinguish URL fragments from encoded filename characters, and validate the resulting absolute path.
 - Require an existing regular file with an explicitly permitted, case-insensitive extension. Validate the resolved target as well as the supplied path; account for symbolic links and Windows reparse points.
 - Reject directories and executable or script-launcher targets as editor choices. Editor configuration must be a deliberate local user action; no browser message may supply an executable path or arbitrary arguments for a launch.
+- An explicit Settings… action may request only the fixed configurator executable next to the running native host, without parameters. Reject other names, redirected resolved targets and non-regular files; never search PATH. The browser may not read or write settings through Native Messaging.
 - Launch the configured editor directly, without a shell or command-string interpolation. Pass the document as a single path argument. Do not support arbitrary argument templates in the first release.
 - Support mapped network drives subject to the user's access. Direct UNC paths are a proposed opt-in; explicitly distinguish network access from physical local storage and test both cases.
 - Request only browser permissions necessary for the workflow; avoid broad website access.

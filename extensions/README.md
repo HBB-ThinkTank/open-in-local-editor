@@ -1,6 +1,6 @@
 # OILE — Browser extensions
 
-Both manifests use Manifest V3 and version 0.1.0. They provide a context menu, toolbar popup and explicit connection test. Initial Chrome integration checks on Windows have passed. Other browsers still require runtime testing.
+Both manifests use Manifest V3 and version 0.1.0. They provide a context menu, toolbar popup, local configurator launch and explicit connection test. Initial Chrome integration checks on Windows have passed. Other browsers still require runtime testing.
 
 The public project name is OILE; the browser extension remains named Open in Local Editor. Its technical identifiers remain unchanged.
 
@@ -27,7 +27,7 @@ No native host registration or file access is needed for identity checks. For fu
 
 The intended host name is `com.hbb.open_in_local_editor`. Chromium registration must allow only `chrome-extension://mdgcgdopdeekbdinnbpjpchjhgebgjhl/`; Gecko registration must allow only `open-in-local-editor@hbb-thinktank`.
 
-Shared extension logic sends only the version 1 requests defined in [the native host documentation](../native-host/README.md). Chromium uses a service worker; Gecko uses background scripts. No browser-originated request can change the editor configuration.
+Shared extension logic sends only the version 1 requests defined in [the native host documentation](../native-host/README.md). Chromium uses a service worker; Gecko uses background scripts. No browser-originated request can change the editor configuration. The Settings… action sends a parameterless configure request; the native host launches only its fixed sibling configurator.
 
 A stable unpacked ID is not a cryptographic proof of publisher identity. Native host validation remains essential.
 
@@ -50,6 +50,7 @@ The full project logo is [oile-logo.svg](../assets/oile-logo.svg). The square br
 5. Right-click a local document and choose Open in Local Editor. A badge and toolbar tooltip report the outcome.
 6. On an HTTPS page, verify that the context menu is absent and the popup refuses to open the page. The connection test remains available.
 7. Test a disallowed local file type and verify that the native host refuses it.
+8. With the configurator next to the registered native host, select Settings… from the toolbar on both a local and an HTTPS page. Verify that only the local configuration window opens and that changes require an explicit Save within that window. Close it and temporarily move the configurator away; verify the missing-configurator error, then restore it.
 
 The file-only host permission permits reading local tab URLs. No content scripts, remote host permissions, document-content access or external message handlers are used. The native host remains authoritative for file extension and path checks. The context menu opens the top-level document, even when invoked over a link or image. The popup requires an explicit button press; opening the popup alone does not start the native host.
 

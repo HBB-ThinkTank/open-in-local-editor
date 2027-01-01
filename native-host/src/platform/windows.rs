@@ -132,3 +132,59 @@ pub fn registration_executable_path(path: &Path) -> Result<PathBuf, &'static str
     let canonical = canonical_file_path(&ordinary)?;
     editor_document_path(&canonical)
 }
+
+const CONFIGURATOR_NAME: &str = "open-in-local-editor-configurator.exe";
+
+pub fn configurator_path() -> Result<PathBuf, &'static str> {
+    // Derive the installation location from the running executable, never from browser data.
+    let host = env::current_exe().map_err(|_| "configurator_unavailable")?;
+    sibling_configurator_path(&host)
+}
+
+fn sibling_configurator_path(host: &Path) -> Result<PathBuf, &'static str> {
+    // Require an existing regular sibling with the fixed name. Do not search PATH or other directories.
+    let ordinary_host = registration_executable_path(host).map_err(|_| "configurator_unavailable")?;
+    let canonical_host = canonical_file_path(&ordinary_host).map_err(|_| "configurator_unavailable")?;
+    let parent = ordinary_host.parent().ok_or("configurator_unavailable")?;
+    let candidate = parent.join(CONFIGURATOR_NAME);
+    if !fs::symlink_metadata(&candidate).map_err(|_| "configurator_unavailable")?.file_type().is_file() {
+        return Err("configurator_unavailable");
+    }
+
+    // Reject a resolved target outside the expected installation directory or with a different name.
+    let canonical = canonical_file_path(&candidate).map_err(|_| "configurator_unavailable")?;
+    let expected = canonical_host.parent().ok_or("configurator_unavailable")?.join(CONFIGURATOR_NAME);
+    if canonical != expected {
+        return Err("configurator_unavailable");
+    }
+    Ok(canonical)
+}
+
+#[cfg(test)]
+mod configurator_tests {
+    use super::*;
+    use std::time::{SystemTime, UNIX_EPOCH};
+
+    #[test]
+    fn requires_exact_regular_configurator_sibling() {
+        // Use inert files to test path selection without launching an executable.
+        let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+        let directory = env::temp_dir().join(format!("oile-configurator-{}-{nonce}", std::process::id()));
+        fs::create_dir(&directory).unwrap();
+        let host = directory.join("open-in-local-editor-host.exe");
+        let candidate = directory.join(CONFIGURATOR_NAME);
+        fs::write(&host, b"test host").unwrap();
+        fs::write(directory.join("other.exe"), b"not the configurator").unwrap();
+
+        // Missing files, other executables and directories are never accepted as substitutes.
+        assert_eq!(sibling_configurator_path(&host), Err("configurator_unavailable"));
+        fs::create_dir(&candidate).unwrap();
+        assert_eq!(sibling_configurator_path(&host), Err("configurator_unavailable"));
+        fs::remove_dir(&candidate).unwrap();
+
+        // Only the exact existing regular sibling may be selected.
+        fs::write(&candidate, b"test configurator").unwrap();
+        assert_eq!(sibling_configurator_path(&host).unwrap(), fs::canonicalize(&candidate).unwrap());
+        fs::remove_dir_all(&directory).unwrap();
+    }
+}
