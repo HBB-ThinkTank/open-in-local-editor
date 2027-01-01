@@ -3,12 +3,14 @@
 
 const openButton = document.getElementById("open");
 const pingButton = document.getElementById("ping");
+const settingsButton = document.getElementById("settings");
 const status = document.getElementById("status");
 
 async function run(operation) {
     // Prevent duplicate requests while an operation is pending.
     openButton.disabled = true;
     pingButton.disabled = true;
+    settingsButton.disabled = true;
     status.textContent = "Please wait…";
     try {
         const result = await operation();
@@ -20,6 +22,7 @@ async function run(operation) {
     } finally {
         openButton.disabled = false;
         pingButton.disabled = false;
+        settingsButton.disabled = false;
     }
 }
 
@@ -34,4 +37,9 @@ openButton.addEventListener("click", () => {
 pingButton.addEventListener("click", () => {
     // Check Native Messaging independently of the current page.
     run(Oile.ping);
+});
+
+settingsButton.addEventListener("click", () => {
+    // Open the local settings window independently of the current page.
+    run(Oile.configure);
 });

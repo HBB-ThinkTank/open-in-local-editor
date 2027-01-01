@@ -14,6 +14,8 @@ const Oile = (() => {
         not_regular_file: "The selected path is not a regular file.",
         configuration_missing: "The local editor configuration is missing.",
         configuration_invalid: "The local editor configuration is invalid.",
+        configurator_unavailable: "The OILE Configurator is missing or inaccessible. Install it next to the native host.",
+        configurator_launch_failed: "The native host could not start the OILE Configurator.",
         editor_invalid: "The configured editor is not supported.",
         editor_unavailable: "The configured editor is unavailable.",
         launch_failed: "The native host could not start the editor.",
@@ -35,9 +37,14 @@ const Oile = (() => {
                 typeof response.code !== "string") {
                 return {ok: false, message: "Invalid response from the native host."};
             }
-            if (response.ok && response.code === (operation.type === "ping" ? "pong" : "launched")) {
-                return {ok: true, message: operation.type === "ping" ?
-                    "Native host connection successful." : "Editor launch requested."};
+            // Each operation has its own success code; never confuse editor and settings launches.
+            const expected = {
+                ping: {code: "pong", message: "Native host connection successful."},
+                open: {code: "launched", message: "Editor launch requested."},
+                configure: {code: "configurator_launched", message: "OILE Configurator launch requested."}
+            }[operation.type];
+            if (response.ok && expected && response.code === expected.code) {
+                return {ok: true, message: expected.message};
             }
             return {ok: false, message: errors[response.code] || "Unexpected native host response."};
         } catch {
@@ -59,5 +66,10 @@ const Oile = (() => {
         return send({type: "ping"});
     }
 
-    return {api, isLocalFile, open, ping};
+    async function configure() {
+        // Settings are local: no tab URL, executable path or arguments are sent.
+        return send({type: "configure"});
+    }
+
+    return {api, isLocalFile, open, ping, configure};
 })();

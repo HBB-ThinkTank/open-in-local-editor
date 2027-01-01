@@ -18,6 +18,7 @@ pub enum Operation {
     // An empty struct variant rejects unexpected fields, unlike a unit variant.
     Ping {},
     Open { url: String },
+    Configure {},
 }
 
 #[derive(Debug, Serialize)]
@@ -107,10 +108,24 @@ mod tests {
             r#"{"version":1,"operation":{"type":"ping","url":"file:///C:/a.html"}}"#,
             r#"{"version":1,"operation":{"type":"ping","type":"open"}}"#,
             r#"{"version":1,"operation":{"type":"execute"}}"#,
+            r#"{"version":1,"operation":{"type":"configure","path":"C:/another.exe"}}"#,
+            r#"{"version":1,"operation":{"type":"configure","args":[]}}"#,
+            r#"{"version":1,"operation":{"type":"configure","url":"file:///C:/a.html"}}"#,
+            r#"{"version":1,"operation":{"type":"configure","editor":"another.exe"}}"#,
             r#"{"version":1,"operation":{"type":"open","url":"file:///C:/a.html","args":[]}}"#,
         ] {
             assert!(serde_json::from_str::<Request>(body).is_err(), "{body}");
         }
+    }
+
+    #[test]
+    fn accepts_parameterless_configurator_request() {
+        // A settings request may select neither an executable nor any arguments.
+        let request: Request = serde_json::from_str(
+            r#"{"version":1,"operation":{"type":"configure"}}"#
+        ).unwrap();
+        assert_eq!(request.version, 1);
+        assert!(matches!(request.operation, Operation::Configure {}));
     }
 
     #[test]

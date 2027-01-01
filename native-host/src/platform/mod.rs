@@ -7,7 +7,7 @@
 mod windows;
 
 #[cfg(windows)]
-pub use windows::{canonical_file_path, config_path, document_path, editor_document_path, editor_is_allowed};
+pub use windows::{canonical_file_path, config_path, document_path, editor_document_path, editor_is_allowed, configurator_path};
 
 // The graphical configurator can compile before the remaining platform adapters exist.
 #[cfg(not(windows))]
