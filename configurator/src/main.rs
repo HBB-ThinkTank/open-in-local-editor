@@ -113,7 +113,7 @@ impl Configurator {
         }
     }
 
-    fn save(&self) -> Result<(), String> {
+    fn save_settings(&self) -> Result<(), String> {
         // Reuse the native host's validation, including checks of the resolved editor target.
         let path = self.path.as_deref().ok_or("Configuration location is unavailable.")?;
         let snapshot = self.snapshot.as_ref().ok_or("The configuration has not been loaded.")?;
@@ -156,7 +156,7 @@ impl eframe::App for Configurator {
                     ctx.send_viewport_cmd(egui::ViewportCommand::Close);
                 }
                 if ui.add_enabled(self.snapshot.is_some(), egui::Button::new("Save")).clicked() {
-                    match self.save() {
+                    match self.save_settings() {
                         Ok(()) => ctx.send_viewport_cmd(egui::ViewportCommand::Close),
                         Err(error) => self.error = Some(error),
                     }
