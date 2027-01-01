@@ -27,6 +27,8 @@ Future Linux and macOS adapters will implement the same five operations: configu
 
 ## Development registration (Windows)
 
+For permanent per-user installation, use the [Windows development installer](../installer/windows/README.md). The commands below continue to support registering a development executable in place. Unregister that executable before migrating its browser registrations.
+
 The new Windows-only dependency is winreg 0.56.0. On the first build after adding it, run `cargo test` (without `--locked`) to resolve and review the updated Cargo.lock; then resume locked builds.
 
 From this directory after building, use:
@@ -89,7 +91,7 @@ A successful launch means the OS accepted the process launch, not that the edito
 
 ## Current limitations
 
-- Chrome registration, repeated registration, removal and re-registration have been tested on Windows. Initial end-to-end Chrome communication has been verified. Edge, Firefox and registration conflict cases still require testing. The standalone configuration UI has been built and manually tested for saving and changing the editor on Windows. Browser-initiated configuration launch still requires runtime testing.
+- Chrome registration, repeated registration, removal and re-registration have been tested on Windows. Initial end-to-end Chrome communication has been verified. Edge, Firefox and registration conflict cases still require testing. The standalone configuration UI has been built and manually tested for saving and changing the editor on Windows. Browser-initiated configuration launch and changing settings have been verified in Chrome.
 - Direct UNC URLs are rejected. Mapped drives that resolve to UNC paths are also rejected by this prototype; one mapped drive has been tested successfully, but other mappings need testing and a deliberate resolved-path policy.
 - Windows document arguments use ordinary drive paths after canonical validation and a second resolution check. Paths that cannot be represented safely are rejected; very long paths and individual editor compatibility require testing.
 - Filesystem checks cannot eliminate races with another process modifying paths at the same time.

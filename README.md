@@ -49,7 +49,7 @@ Remote URLs, FTP/FTPS/SFTP, arbitrary commands and automatic file modification a
 - [Browser extension foundations](extensions/README.md) — stable identities and development checks.
 
 - [Configurator](configurator/README.md) — local editor selection and permitted suffixes; Windows development testing is pending.
-- [Installation](INSTALLATION.md) — proposed manual installation and distribution workflow.
+- [Installation](INSTALLATION.md) — manual installation and distribution workflow; [Windows development installer](installer/windows/README.md).
 - [Security](SECURITY.md) — security requirements and vulnerability reporting.
 - [Roadmap](ROADMAP.md) — implementation stages and acceptance criteria.
 - GitHub social preview artwork: [SVG master](assets/oile-social-preview.svg) and [1280 × 640 PNG](assets/oile-social-preview.png).

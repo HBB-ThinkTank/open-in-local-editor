@@ -2,7 +2,7 @@
 
 ## Status
 
-These instructions describe the planned installation workflow. The repository contains a Windows native host prototype and development browser extensions. See [development identity checks](extensions/README.md) for the currently available browser tests. A development registration utility is available, but no release packages or supported release binaries exist yet. Package names, exact native-host configuration and supported browser versions will be documented after testing.
+These instructions describe the planned installation workflow. The repository contains a Windows native host prototype and development browser extensions. See [development identity checks](extensions/README.md) for the currently available browser tests. A per-user [Windows development installer](installer/windows/README.md) is available, but no release packages or supported release binaries exist yet. Package names, exact native-host configuration and supported browser versions will be documented after testing.
 
 ## Distribution
 
@@ -10,16 +10,16 @@ Obtain OILE release packages from this project's [GitHub Releases](https://githu
 
 ## Windows native helper
 
-Both browser families require a separately installed Native Messaging host.
+Both browser families require a separately installed Native Messaging host. The [Windows development installer](installer/windows/README.md) places both executables and the unpacked browser packages in a permanent per-user directory and registers explicitly selected browsers. It supports updates, status and uninstallation while retaining the user's configuration. Its Windows runtime checks are pending.
 
-The intended installation is per user, without administrator privileges:
+For manual installation, the intended workflow is per user, without administrator privileges:
 
 1. Extract the native helper and configurator into the same permanent local directory.
 2. Select an installed editor in the [standalone configuration utility](configurator/README.md) and save the desired file suffixes.
 3. Register the native host for the intended browser and exact installed extension ID. Chromium uses allowed origins; Firefox uses allowed extension IDs. Windows registration locations differ by browser.
 4. Use the extension's connection test and the Settings… action in its toolbar popup.
 
-The standalone configurator currently requires a development build; see its [browser launch instructions](configurator/README.md#open-settings-from-the-browser-windows-development). The development registration utility is described in the [native host documentation](native-host/README.md#development-registration-windows). Chrome registration and removal have been tested on Windows; no release installer is available. Moving the executable or extension may require updating its registration. Do not register unknown extension IDs or use unrestricted command launchers.
+The standalone configurator currently requires a development build; see its [browser launch instructions](configurator/README.md#open-settings-from-the-browser-windows-development). The development registration utility is described in the [native host documentation](native-host/README.md#development-registration-windows). Chrome registration and removal have been tested on Windows; the development installer and Edge testing are pending. No release installer is available. Moving the executable or extension may require updating its registration. Do not register unknown extension IDs or use unrestricted command launchers.
 
 ## Chromium browsers
 
@@ -74,7 +74,7 @@ Official documentation: [temporary installation](https://developer.mozilla.org/e
 
 For unpacked Chromium installations, replace the files in the existing extension directory with the corresponding new release and reload the extension in the extensions manager. Verify its ID and connection. For Firefox, install the new signed XPI when available. Automatic update infrastructure is not planned for the initial release.
 
-Remove the extension through the browser's extension manager. The planned native-host uninstaller must remove only this project's registration entries and installed files. Exact update and removal steps, including configuration retention, will be verified before release.
+Remove the extension through the browser's extension manager. The [Windows development setup](installer/windows/README.md#status-update-and-removal) provides an uninstall action for its permanent installation and matching registrations, retaining the personal configuration. Update and removal checks will be verified before release.
 
 ## Troubleshooting
 

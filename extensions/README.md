@@ -17,6 +17,8 @@ The Gecko ID is explicitly declared in `gecko/manifest.json`. Preserve it for fu
 
 ## Development identity checks
 
+The [Windows development installer](../installer/windows/README.md) copies the browser packages to a permanent per-user directory; the same identity checks apply to those copies. No extension is force-installed by setup.
+
 - Chrome: open `chrome://extensions`, enable Developer mode and load `extensions/chromium` unpacked. Compare the displayed ID with the table.
 - Edge: repeat using `edge://extensions` and the same directory.
 - Firefox: open `about:debugging#/runtime/this-firefox`, load `extensions/gecko/manifest.json` as a temporary add-on, and compare the Extension ID (not the internal UUID).

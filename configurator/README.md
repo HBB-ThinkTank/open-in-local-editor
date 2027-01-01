@@ -18,6 +18,8 @@ The GUI uses eframe (egui) and rfd for native file selection. The portable UI is
 
 ## Open settings from the browser (Windows development)
 
+The [Windows development installer](../installer/windows/README.md) automatically places both executables together in the permanent installation. The manual steps below are for in-place development registration only.
+
 Build both executables, then copy the configurator into the registered native host's directory. From the repository root, for a debug host registered in place:
 
 ```powershell
@@ -51,4 +53,4 @@ The configuration utility never launches the selected editor, registers the host
 - Verify that opening a permitted local document in Chrome uses the new configuration and that a removed suffix is rejected.
 - Restore the previous settings or defaults as needed.
 
-The Windows graphical build and manual editor selection and saving have succeeded. Browser-initiated launch and the remaining integration checks are pending. This is a development prototype, not an installer or a release package.
+The Windows graphical build and manual editor selection and saving have succeeded. Browser-initiated launch and saving through Settings… have also been manually verified in Chrome. The remaining integration checks are pending. This is a development prototype, not an installer or a release package.
