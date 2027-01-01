@@ -15,7 +15,7 @@ Bring the desktop “Open with…” workflow to locally displayed browser docum
 ## Features and planned capabilities
 
 - Open the current local document through a browser context menu or toolbar action.
-- Choose an installed editor independently of the browser and operating system.
+- Choose an installed editor independently of the browser using the standalone local configurator.
 - Open the original file, never a DOM export or temporary copy.
 - Support Unicode paths, spaces, percent-encoded characters and mapped network drives.
 - Configure permitted document extensions.
@@ -48,6 +48,7 @@ Remote URLs, FTP/FTPS/SFTP, arbitrary commands and automatic file modification a
 
 - [Browser extension foundations](extensions/README.md) — stable identities and development checks.
 
+- [Configurator](configurator/README.md) — local editor selection and permitted suffixes; Windows development testing is pending.
 - [Installation](INSTALLATION.md) — proposed manual installation and distribution workflow.
 - [Security](SECURITY.md) — security requirements and vulnerability reporting.
 - [Roadmap](ROADMAP.md) — implementation stages and acceptance criteria.

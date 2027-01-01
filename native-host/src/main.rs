@@ -1,14 +1,12 @@
 //! Native Messaging host for Open in Local Editor.
 #![forbid(unsafe_code)]
 
-mod paths;
 mod protocol;
-mod registration;
 mod cli;
 
-#[cfg(any(windows, test))]
-mod config;
-mod platform;
+use open_in_local_editor_host::registration;
+#[cfg(windows)]
+use open_in_local_editor_host::{config, platform};
 #[cfg(windows)]
 mod launcher;
 

@@ -9,8 +9,8 @@ mod windows;
 #[cfg(windows)]
 pub use windows::{canonical_file_path, config_path, document_path, editor_document_path, editor_is_allowed};
 
-// Shared configuration tests can run without enabling an unsupported host.
-#[cfg(all(not(windows), test))]
+// The graphical configurator can compile before the remaining platform adapters exist.
+#[cfg(not(windows))]
 pub fn config_path() -> Result<std::path::PathBuf, &'static str> {
     // No platform configuration is available on unsupported targets.
     Err("unsupported_platform")

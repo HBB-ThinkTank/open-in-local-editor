@@ -1,6 +1,6 @@
 //! Shared request handling and direct editor launch.
 
-use crate::{config::{load_config, allowed_document}, platform, protocol::{Operation, Response}};
+use crate::{config::{load_config, allowed_document, validate_editor}, platform, protocol::{Operation, Response}};
 use std::process::{Command, Stdio};
 
 fn open_document(url: &str) -> Result<(), &'static str> {
@@ -19,13 +19,7 @@ fn open_document(url: &str) -> Result<(), &'static str> {
     let document_argument = platform::editor_document_path(&document)?;
 
     // The local user chooses the executable; no message may override it.
-    if !platform::editor_is_allowed(&config.editor) {
-        return Err("editor_invalid");
-    }
-    let editor = platform::canonical_file_path(&config.editor).map_err(|_| "editor_unavailable")?;
-    if !platform::editor_is_allowed(&editor) {
-        return Err("editor_invalid");
-    }
+    let editor = validate_editor(&config.editor)?;
 
     // Launch directly with one file argument. Isolate the browser's protocol pipes.
     // Use the editor's directory rather than the untrusted document directory.
